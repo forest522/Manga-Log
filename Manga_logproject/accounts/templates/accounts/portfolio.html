@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポートフォリオ</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: sans-serif;
+            background-color: #ffffff;
+            color: #444444;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777777;
+            margin-bottom: 40px;
+        }
+
+        .description {
+            line-height: 2;
+            margin: 30px 0; 
+        }
+
+        .document-links {
+            display:flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .document-links a {
+            color: #2456b8;
+            font-size: 18px;
+        }
+
+        .app-button {
+            display: inline-block;
+            padding: 18px 55px;
+            background-color: #eca928;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 20px;
+            margin-top: 20px;
+        }
+
+        .app-button:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Manga Log</h1>
+
+        <p class="subtitle">漫画の読書記録・管理アプリ</p>
+
+        <div class="description">
+            <p> Manga Logは、読んだ漫画や読みたい漫画を記録・管理することができる
+                Webアプリケーションです。</p>
+
+            <p> 読書状況や評価、感想を記録することで、自分だけの本棚を作ることができます。</p> 
+            
+            <p> その日の気分に合わせた漫画探しや、読書記録の振り返りをサポートします。</p>
+        </div>
+
+        <div class="document-links">
+            <a href="{% static 'accounts/docs/plan.pdf' %}">企画書</a>"
+
+            <a href="{% static 'accounts/docs/design.pdf' %}">画面設計図</a>
+
+            <a href="{% static 'accounts/docs/transition.pdf' %}">画面遷移図</a>
+
+            <a href="{% static 'accounts/docs/er.pdf' %}">ER図</a>
+    </div>
+    
+    <a href="{% url 'login' %}" 
+class="app-button">アプリにアクセス</a>
+
+    </div>
+    
+</body>
+</html>
