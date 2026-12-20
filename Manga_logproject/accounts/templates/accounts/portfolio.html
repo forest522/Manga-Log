@@ -1,95 +1,89 @@
 <!DOCTYPE html>
+{% load static %}  　<!-- 企画書などの静的ファイルを読み込むための設定 -->
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ポートフォリオ</title>
+    <title>ポートフォリオ</title>　            <!-- ブラウザのタブに表示されるタイトル -->
 
-    <style>
+    <style>                                   /* 見た目（CSS）スタイルの設定 */
         body {
-            margin: 0;
-            padding: 40px 20px;
-            font-family: sans-serif;
-            background-color: #ffffff;
-            color: #444444;
-            text-align: center;
+            margin: 0;                        /* 外側の余白　余白をゼロにする */
+            padding: 40px 20px;               /* 内側の余白　上下40px、左右20px */
+            font-family: sans-serif;          /* フォントの種類を指定 */
+            background-color: #ffffff;      /* 背景色を白に設定 */
+            color: #444444;                 /* 文字色を濃いグレーに設定 */
+            text-align: center;               /* 文字を中央揃えにする */
         }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
+        .container {                  /* コンテンツを中央に配置するためのスタイル */
+            max-width: 800px;         /* コンテンツの最大幅を800pxに設定 */
+            margin: 0 auto;           /* コンテンツをに中央に配置するための設定　上下の外側余白はゼロ、左右の余白を自動調整 */
         }
 
-        h1 {
+        h1 {                          /* 一番大きな見出し*/
             font-size: 42px;
-            margin-bottom: 10px;
+            margin-bottom: 10px;      /* 見出しの下に10pxの余白を設定 */
         }
 
-        .subtitle {
-            color: #777777;
-            margin-bottom: 40px;
+        .description {                /* 説明文のスタイル(Manga Logの紹介文に対する設定) */
+            line-height: 2;           /* 行間の調整。行間を2倍に設定 */
+            margin: 30px 0;           /* 上下の余白を30px、左右の余白をゼロに設定 */
         }
 
-        .description {
-            line-height: 2;
-            margin: 30px 0; 
+        .document-links {             /* 企画書などの資料リンクをまとめている部分に対する設定 */
+            display:flex;             /* 企画書・画面設計図・画面遷移図・ER図のリンクを横並びに配置する */
+            justify-content: center;  /* 横方向の配置を中央にする設定 */
+            flex-wrap: wrap;          /* 画面の幅が足りない場合に、リンクが折り返されるようにする設定 */
+            gap: 25px;                /* リンク同士の間隔を25pxに設定 */
+            margin: 40px 0;           /* 上下の余白を40px、左右の余白をゼロに設定 */
         }
 
-        .document-links {
-            display:flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 25px;
-            margin: 40px 0;
-        }
-
-        .document-links a {
+        .document-links a {        /* 企画書などの資料リンクに対する設定 */
             color: #2456b8;
             font-size: 18px;
         }
 
-        .app-button {
-            display: inline-block;
+        .app-button {                       /* アプリにアクセスするボタンの設定 */
+            display: inline-block;          /* 上下左右に余白を持たせたボタンにする設定 */
             padding: 18px 55px;
-            background-color: #eca928;
+            background-color: #eca928;    
             color: white;
             text-decoration: none;
-            border-radius: 10px;
+            border-radius: 10px;            /* ボタンの角を丸くする設定 */
             font-size: 20px;
             margin-top: 20px;
         }
 
-        .app-button:hover {
-            opacity: 0.8;
+        .app-button:hover {                 /* ボタンにマウスカーソルを合わせた時の設定 */
+            opacity: 0.8;                   /* ボタンの透明度を80%にする設定 */
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="container">   
 
         <h1>Manga Log</h1>
 
-        <p class="subtitle">漫画の読書記録・管理アプリ</p>
-
-        <div class="description">
+        <div class="description">   <!-- Manga Logの紹介文を表示する部分、divは複数の要素をまとめるための箱 -->
             <p> Manga Logは、読んだ漫画や読みたい漫画を記録・管理することができる
-                Webアプリケーションです。</p>
+                Webアプリケーションです。</p>    
 
             <p> 読書状況や評価、感想を記録することで、自分だけの本棚を作ることができます。</p> 
             
-            <p> その日の気分に合わせた漫画探しや、読書記録の振り返りをサポートします。</p>
+            <p> その日の気分に合わせた漫画探しや、読書記録の振り返りをサポートします。</p> <!-- Pは文章を書くためのタグ。Manga Logの説明文 -->
         </div>
 
-        <div class="document-links">
-            <a href="{% static 'accounts/docs/plan.pdf' %}">企画書</a>"
+        <div class="document-links">       <!-- 企画書などの資料リンクをまとめる部分 <a>:別のページやファイルにリンクするためのタグ。 href:リンク先を指定する-->
+            <a href="{% static 'accounts/docs/企画書.pdf' %}" target="_blank">企画書</a>
 
-            <a href="{% static 'accounts/docs/design.pdf' %}">画面設計図</a>
+            <a href="{% static 'accounts/docs/画面設計図.pdf' %}" target="_blank">画面設計図</a>
 
-            <a href="{% static 'accounts/docs/transition.pdf' %}">画面遷移図</a>
+            <a href="{% static 'accounts/docs/画面遷移図.pdf' %}" target="_blank">画面遷移図</a>
 
-            <a href="{% static 'accounts/docs/er.pdf' %}">ER図</a>
+            <a href="{% static 'accounts/docs/ER図.pdf' %}" target="_blank">ER図</a>
     </div>
     
     <a href="{% url 'login' %}" 
