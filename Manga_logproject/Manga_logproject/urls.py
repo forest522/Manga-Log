@@ -16,8 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from accounts import views  # accountsアプリのviews.pyを読み込む
 
 urlpatterns = [
+    path('', views.portfolio_view, name='portfolio'),  
     path('admin/', admin.site.urls),
     path('accounts/', include('accounts.urls'))
 ]
