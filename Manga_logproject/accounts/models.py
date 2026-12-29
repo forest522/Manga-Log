@@ -45,8 +45,22 @@ class UserManager(BaseUserManager):
         return user
     
     # 管理者アカウントを作成するためのメソッド
-    def dreate_superuser(self, password=None, **extra_fields):
-        pass
+    def create_superuser(self, email, password=None, **extra_fields):
+        
+        # 管理者権限が指定されていない場合はTrueを設定する
+        extra_fields.setdefault("is_staff", True)
+        extra_fields.setdefault("is_superuser", True)
+        
+        # 管理サイトへのアクセス権限がTrueでなければ、管理者の作成処理を中止する
+        if extra_fields.get("is_staff")is not True:
+            raise ValueError("管理者はis_staffはTrueである必要があります。")
+        
+        # すべての権限を持つ設定がTrueでなければ、管理者の作成処理を中止する
+        if extra_fields.get("is_superuser")is not True:
+            raise ValueError("管理者はis_superuserはTrueである必要があります。")
+        
+        # 共通するユーザー作成処理を再利用して、管理者アカウントを作成・保存する
+        return self.create_user(email, password, **extra_fields)
           
 #  AbstractUserを継承して、Manga Log独自のユーザーモデルを作成する
 class User(AbstractUser):
@@ -67,4 +81,6 @@ class User(AbstractUser):
     
     USERNAME_FIELD = "email"     #  ユーザーを識別する項目をメールアドレスに変更する
     REQUIRED_FIELDS = ["name"]   #  管理者アカウントを作成する際に、メールアドレスとパスワードに加えて名前の入力も求める
+    objects = UserManager()  # このUserモデルでは、Django標準のマネージャーではなく、自分で作成したUserManagerを使用する
+    
     
